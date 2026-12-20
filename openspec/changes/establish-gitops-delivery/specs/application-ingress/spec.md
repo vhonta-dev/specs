@@ -1,0 +1,49 @@
+# Spec Delta
+
+## Purpose
+
+Expose approved applications securely through a shared ingress while retaining clear hostname ownership and safe DNS change procedures.
+
+## ADDED Requirements
+
+### Requirement: Route approved hostnames securely
+
+The platform SHALL route an approved application hostname to its designated service over HTTPS with a valid certificate and automated renewal. Unknown hostnames SHALL receive a safe default response rather than another application's content.
+
+#### Scenario: An approved hostname receives a request
+
+- **WHEN** a client resolves and requests an application's configured hostname
+- **THEN** the ingress presents a certificate valid for that hostname and forwards requests to the intended service
+
+#### Scenario: A client requests an unknown hostname
+
+- **WHEN** the TLS or HTTP hostname does not match an approved application route
+- **THEN** the request is rejected or receives a safe default response without exposing another application's service
+
+#### Scenario: An application requests an already assigned hostname
+
+- **WHEN** a deployment requests a hostname allocated to another application
+- **THEN** the conflicting route is denied and the original application retains its hostname
+
+### Requirement: Keep application connection semantics intact
+
+The shared ingress SHALL preserve application request paths, required HTTP headers and supported long-lived response streams. The platform SHALL allow bounded per-application request limits to protect other services.
+
+#### Scenario: An application opens a supported event stream
+
+- **WHEN** an authorized client connects to a healthy test service that emits streamed events
+- **THEN** the ingress forwards events incrementally within the configured connection lifetime
+
+### Requirement: Verify DNS and certificates before production routing
+
+Hostname provisioning SHALL verify control of the requested domain, address resolution and certificate readiness. Production DNS changes SHALL be treated as a reviewed cutover with a recorded previous configuration and recovery steps.
+
+#### Scenario: A platform validation route is prepared
+
+- **WHEN** maintainers configure an approved non-production hostname
+- **THEN** they can verify resolution, HTTPS and application routing while current production records continue serving their existing destinations
+
+#### Scenario: An authoritative DNS change is proposed
+
+- **WHEN** a change would modify nameservers or existing domain records
+- **THEN** maintainers review the existing record inventory, required verification and mail records, DNSSEC configuration, TTLs and recovery steps before applying it
