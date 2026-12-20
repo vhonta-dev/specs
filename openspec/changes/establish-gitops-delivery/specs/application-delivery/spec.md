@@ -48,6 +48,20 @@ Application deployments SHALL define readiness and health signals, and retain su
 - **WHEN** a workload restarts and the required private image is absent from the node cache
 - **THEN** the runtime can retrieve the image using renewed authorized credentials
 
+### Requirement: Restrict deployment operational visibility
+
+The platform SHALL restrict Argo CD UI, API, health details, live resource diffs, events and workload logs to authenticated and authorized operators through its private administrative access path. Public CI SHALL expose only approved build and deployment status and exclude detailed cluster diagnostics.
+
+#### Scenario: An external reader probes the deployment control plane
+
+- **WHEN** an unauthenticated internet client attempts to reach the Argo CD UI/API or retrieve application events or logs
+- **THEN** the request is denied
+
+#### Scenario: An authorized operator investigates an unhealthy workload
+
+- **WHEN** an operator uses the private administration path and assigned role to diagnose a failed reconciliation
+- **THEN** the operator can access the permitted status and logs while private deployment diagnostics remain absent from public workflow logs and artifacts
+
 ### Requirement: Clean up unused artifacts
 
 The registry SHALL remove unused artifacts according to a bounded retention policy while preserving currently deployed and designated rollback digests.

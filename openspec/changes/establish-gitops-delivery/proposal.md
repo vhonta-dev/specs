@@ -8,6 +8,7 @@ A shared Kubernetes platform needs a repeatable application delivery process wit
 
 - Establish Argo CD and a private regional container registry with per-project publishing permissions.
 - Define reviewed, digest-pinned application deployments, project-scoped reconciliation, readiness verification and rollback.
+- Keep Argo CD administration, reconciliation diagnostics and workload logs restricted to authorized operators.
 - Establish HTTPS ingress and hostname management using a safe validation hostname before introducing production traffic.
 - Provide a reusable onboarding procedure and prove it with a small synthetic workload.
 

@@ -8,6 +8,7 @@ The shared platform will support multiple pet projects on one billed GCP account
 
 - Connect Terraform to the existing protected GCS state bucket and establish reproducible infrastructure changes through GitHub Actions.
 - Establish dedicated, short-lived deployment identities, reviewed changes, individual maintainer access and narrowly scoped permissions.
+- Limit public CI output to safe status and aggregate change counts, with detailed infrastructure diagnostics available privately to authorized maintainers for seven days.
 - Adopt the agreed Warsaw region and monthly budgets, track spend before promotional credits, and review material cost increases before provisioning.
 - Verify the manually created project, billing account, budgets and bucket and bring agreed resources under management without replacing them.
 

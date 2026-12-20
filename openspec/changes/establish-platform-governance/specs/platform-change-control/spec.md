@@ -56,3 +56,22 @@ Credentials and secret values SHALL be kept outside public repositories, applica
 
 - **WHEN** a plan or configuration is shared for review
 - **THEN** credentials and unredacted sensitive plan or state contents are absent from publicly visible output
+
+### Requirement: Limit public infrastructure workflow output
+
+Public infrastructure workflow logs, summaries, comments and artifacts SHALL expose only approved check status, aggregate change counts and a run reference. Detailed plans, outputs and diagnostics, including errors, SHALL be available to authorized maintainers through restricted storage with a seven-day retention policy.
+
+#### Scenario: An infrastructure plan or apply succeeds
+
+- **WHEN** a trusted workflow creates or changes infrastructure
+- **THEN** the public run displays its result and aggregate change counts without revealing resource attributes, network addresses, raw plan or state contents, credentials or runtime output values
+
+#### Scenario: An infrastructure operation fails
+
+- **WHEN** an authenticated operation or its diagnostic upload fails
+- **THEN** the public run reports failure and a run reference without printing raw errors, and available detailed diagnostics remain restricted to authorized maintainers
+
+#### Scenario: An authorized reviewer retrieves diagnostics
+
+- **WHEN** a maintainer retrieves the detailed plan or diagnostic log for a run within its retention window
+- **THEN** authenticated access permits inspection of the exact reviewed revision and denies access to an unrelated reader
