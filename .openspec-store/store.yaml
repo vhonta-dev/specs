@@ -1,0 +1,3 @@
+version: 1
+id: vhonta-dev-specs
+remote: git@github.com:vhonta-dev/specs.git
