@@ -8,7 +8,8 @@ The shared platform should support self-service application authentication while
 
 - Establish an opt-in, per-application identity service on Google Cloud, starting with a dedicated Firebase Authentication project for Uchiva.
 - Configure approved origin and client registration boundaries, secure provider credentials, and project-specific token verification information for the application.
-- Track identity service costs within the shared budget and avoid enabling paid authentication methods by default.
+- Serve Uchiva’s Google and Apple web OAuth callbacks at `auth.uchiva.vhonta.dev` using Firebase Hosting and its managed TLS certificate.
+- Track identity service and authentication-only Hosting costs within the shared budget and avoid enabling paid authentication methods by default.
 - Preserve the existing brother's Firebase Spark project and current Uchiva authorization flow until separate application changes are ready.
 
 ## Capabilities

@@ -34,9 +34,23 @@ The identity service SHALL expose the approved issuer, audience and public clien
 - **WHEN** a client attempts an administrative identity operation or reuses another project's identity credentials
 - **THEN** the operation is denied without the assigned administrative identity
 
+### Requirement: Serve approved branded OAuth callbacks
+
+Uchiva’s identity service SHALL use `auth.uchiva.vhonta.dev` as its web `authDomain`, with managed TLS from Firebase Hosting in the dedicated identity project. Both social providers SHALL authorize `https://auth.uchiva.vhonta.dev/__/auth/handler`. The authentication domain SHALL preserve the dedicated project issuer and audience.
+
+#### Scenario: An approved web client initiates social sign-in
+
+- **WHEN** the client initiates Google or Apple sign-in using its supplied Firebase configuration
+- **THEN** the provider accepts the branded callback over trusted HTTPS and the resulting Firebase token belongs to the dedicated identity project
+
+#### Scenario: The branded authentication hostname is provisioned
+
+- **WHEN** a maintainer provisions the Hosting association and its required DNS records
+- **THEN** the certificate and Firebase authentication endpoints are verified, the existing Uchiva production origin and DNS records are preserved, and Hosting usage is included in the existing budget
+
 ### Requirement: Control identity service billing
 
-The platform SHALL require review before enabling paid authentication methods or associating an identity project with shared billing. Cost monitoring SHALL include any approved billed identity project.
+The platform SHALL require review before enabling paid authentication methods or associating an identity project with shared billing. Cost monitoring SHALL include any approved billed identity project and its approved authentication-only Hosting usage.
 
 #### Scenario: An initial social identity provider is provisioned
 
