@@ -30,3 +30,8 @@
 
 - Record the infra implementation PR and the private laptop enrollment, rollout, recovery and cost evidence before archiving.
 - Review and separately approve any expansion of peers, routes or administrative privileges through the shared change-control process.
+
+## Implementation references
+
+- Infrastructure implementation: [infra #34](https://github.com/vhonta-dev/infra/pull/34) and [infra #35](https://github.com/vhonta-dev/infra/pull/35).
+- Private laptop enrollment, live validation, recovery, and cost evidence remain in protected local maintainer records.
