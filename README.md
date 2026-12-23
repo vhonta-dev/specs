@@ -8,7 +8,7 @@ Shared specifications cover the Google Cloud platform, Kubernetes, GitOps deploy
 
 - [infra](https://github.com/vhonta-dev/infra) manages the shared cloud platform with Terraform and GitOps.
 - [uchiva](https://github.com/vhonta-dev/uchiva) contains Uchiva's application code and product specifications.
-- [Google Cloud migration plan](https://github.com/vhonta-dev/uchiva/blob/main/docs/gcloud-migration-plan.md) describes the initial migration and its goals.
+- [Uchiva GCP migration (archived)](https://github.com/vhonta-dev/uchiva/tree/main/openspec/changes/archive/2026-12-23-migrate-to-gcp) records the completed application migration.
 
 ## Getting started
 

@@ -41,3 +41,10 @@
 ## Workflow follow-up
 
 - Record the infra implementation PRs, approved application source revision/digest, app change, identity handoff and private rollout evidence before archiving.
+
+## Rollout references
+
+- Infrastructure implementation and rollout: [infra #29](https://github.com/vhonta-dev/infra/pull/29), [#30](https://github.com/vhonta-dev/infra/pull/30), [#31](https://github.com/vhonta-dev/infra/pull/31), [#32](https://github.com/vhonta-dev/infra/pull/32), [#36](https://github.com/vhonta-dev/infra/pull/36), and [#37](https://github.com/vhonta-dev/infra/pull/37).
+- Application migration and Cloudflare retirement: [uchiva #157](https://github.com/vhonta-dev/uchiva/pull/157), [#158](https://github.com/vhonta-dev/uchiva/pull/158), [#160](https://github.com/vhonta-dev/uchiva/pull/160), [#161](https://github.com/vhonta-dev/uchiva/pull/161), [#162](https://github.com/vhonta-dev/uchiva/pull/162), and [#164](https://github.com/vhonta-dev/uchiva/pull/164).
+- Published production image revision `7d1bf063b7e721f5fee788d77c2534cae5e1d1c2` (`sha256:017ca6dc748b4441bd1f38a4af54d2a2650b0d8591f66c9b52b9987614cd523a`).
+- Archived after production cutover and Cloudflare artifact retirement; private operator evidence remains in local maintainer records.

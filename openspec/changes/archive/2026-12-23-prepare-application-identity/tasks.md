@@ -27,5 +27,5 @@
 ## Workflow follow-up
 
 - Record the infra PR and the identity-provider handoff before archiving.
-  - Implementation review: [infra PR #28](https://github.com/vhonta-dev/infra/pull/28) (merged; final verification pending).
+  - Implementation reviews: [infra PR #28](https://github.com/vhonta-dev/infra/pull/28), [infra PR #33](https://github.com/vhonta-dev/infra/pull/33) (Play-installed Android signer), [uchiva PR #158](https://github.com/vhonta-dev/uchiva/pull/158), and [uchiva PR #160](https://github.com/vhonta-dev/uchiva/pull/160). Archived after Uchiva cut over to Google Cloud with live Firebase sign-in; tasks 3.2 and 3.3 retain their prior checklist state as recorded before archival.
 - Make Uchiva's product-level sign-in, session linking and account deletion changes through its own OpenSpec root.
